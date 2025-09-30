@@ -1,0 +1,8 @@
+#ifndef __LIBCPP_COROUTINE
+#define __LIBCPP_COROUTINE
+
+#include <__coroutine/coroutine_handle.hpp>
+#include <__coroutine/coroutine_traits.hpp>
+#include <__coroutine/trivial_awaitables.hpp>
+
+#endif

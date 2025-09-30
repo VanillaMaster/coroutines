@@ -1,0 +1,6 @@
+#ifndef __LIBCPP_CASSERT
+#define __LIBCPP_CASSERT
+
+#include <assert.h>
+
+#endif

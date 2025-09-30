@@ -1,0 +1,15 @@
+#ifndef __LIBCPP_CSTDLIB
+#define __LIBCPP_CSTDLIB
+
+#include <cstddef>
+
+namespace std {
+    
+    extern "C" {
+        void* malloc(std::size_t size);
+        void free(void* ptr);
+    }
+
+}
+
+#endif

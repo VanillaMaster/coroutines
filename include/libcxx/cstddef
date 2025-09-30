@@ -1,0 +1,14 @@
+#ifndef __LIBCPP_CSTDDEF
+#define __LIBCPP_CSTDDEF
+
+#include <stddef.h>
+
+namespace std {
+
+    using nullptr_t = ::nullptr_t;
+    using size_t = ::size_t;
+    using max_align_t = ::max_align_t;
+    
+}
+
+#endif

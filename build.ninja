@@ -1,0 +1,65 @@
+
+inc =      -isystem./include/libcxx
+inc = $inc -isystem./include/libc
+inc = $inc -I./src
+
+c =    -O0
+c = $c -g
+c = $c -flto
+c = $c -nostdlib
+c = $c -nostdinc
+c = $c -ffreestanding
+c = $c -fno-builtin
+c = $c $inc
+c = $c -xc
+
+cxx =      -O0
+cxx = $cxx -g
+cxx = $cxx -std=c++20
+cxx = $cxx -fnew-alignment=8
+cxx = $cxx -flto
+cxx = $cxx -nostdlib
+cxx = $cxx -nostdlib++
+cxx = $cxx -nostdinc
+cxx = $cxx -nostdinc++
+cxx = $cxx -ffreestanding
+cxx = $cxx -fno-builtin
+cxx = $cxx -fno-exceptions
+cxx = $cxx -fno-rtti
+cxx = $cxx $inc
+cxx = $cxx -xc++
+
+ld =     -flto
+ld = $ld -g
+ld = $ld -nostdlib
+ld = $ld -nostdlib++
+ld = $ld -ffreestanding
+ld = $ld -Wl,--lto-O3
+# ld = $ld -Wl,--strip-debug
+ld = $ld -Wl,--no-entry
+ld = $ld -Wl,--initial-heap=65536
+ld = $ld -Wl,--export=__heap_base
+ld = $ld -Wl,--export=malloc
+ld = $ld -Wl,--export=free
+
+rule compile
+    command = clang -c --target=wasm32 $flags $in -o $out -MD -MF $out.d
+    depfile = $out.d
+
+rule link
+    command = clang --target=wasm32 $flags $in -o $out
+
+build .build/index.o: compile src/index.cpp
+    flags = $cxx
+
+build .build/walloc.o: compile deps/walloc/walloc.c
+    flags = $c
+
+build .build/coro.o: compile src/coro.cpp
+    flags = $cxx
+
+build mod.wasm: link .build/index.o .build/walloc.o
+    flags = $ld
+
+build coro.wasm: link .build/coro.o .build/walloc.o
+    flags = $ld

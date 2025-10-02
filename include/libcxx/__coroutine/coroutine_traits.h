@@ -1,7 +1,7 @@
-#ifndef __LIBCPP_COROUTINE_COROUTINE_TRAITS_HPP
-#define __LIBCPP_COROUTINE_COROUTINE_TRAITS_HPP
+#ifndef __LIBCPP_COROUTINE_COROUTINE_TRAITS_H
+#define __LIBCPP_COROUTINE_COROUTINE_TRAITS_H
 
-#include <__type_traits/void_t.hpp>
+#include <__type_traits/void_t.h>
 
 namespace std {
 
@@ -10,7 +10,7 @@ namespace std {
     struct __coroutine_traits_sfinae {};
 
     template <class R>
-    struct __coroutine_traits_sfinae<R, void_t<typename R::promise_type>> {
+    struct __coroutine_traits_sfinae<R, std::void_t<typename R::promise_type>> {
         using promise_type = typename R::promise_type;
     };
     

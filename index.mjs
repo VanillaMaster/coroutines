@@ -15,8 +15,27 @@ function log(ptr) {
 
 const wasm = await WebAssembly.instantiate(source, { env: { log } });
 const mem = new Uint8Array(/**@type { WebAssembly.Memory } */ (wasm.instance.exports.memory).buffer);
-const entry = /**@type { () => void } */ (wasm.instance.exports.entry);
+const _start = /**@type { () => void } */ (wasm.instance.exports._start);
+const tick = /**@type { (max: number) => number } */ (wasm.instance.exports.tick);
 
-entry();
+debugger;
+
+_start();
+
+debugger;
+
+let total = 0;
+
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
+total = tick(0xFFFF);
 
 debugger;

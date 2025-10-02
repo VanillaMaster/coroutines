@@ -36,11 +36,13 @@ ld = $ld -nostdlib++
 ld = $ld -ffreestanding
 ld = $ld -Wl,--lto-O3
 # ld = $ld -Wl,--strip-debug
-ld = $ld -Wl,--no-entry
+# ld = $ld -Wl,--no-entry
+# ld = $ld -Wl,--entry=_start
 ld = $ld -Wl,--initial-heap=65536
 ld = $ld -Wl,--export=__heap_base
 ld = $ld -Wl,--export=malloc
 ld = $ld -Wl,--export=free
+
 
 rule compile
     command = clang -c --target=wasm32 $flags $in -o $out -MD -MF $out.d
@@ -58,8 +60,11 @@ build .build/walloc.o: compile deps/walloc/walloc.c
 build .build/coro.o: compile src/coro.cpp
     flags = $cxx
 
-build mod.wasm: link .build/index.o .build/walloc.o
-    flags = $ld
+build .build/scheduler.o: compile src/scheduler.cpp
+    flags = $cxx
 
-build coro.wasm: link .build/coro.o .build/walloc.o
+# build mod.wasm: link .build/index.o .build/walloc.o
+#     flags = $ld
+
+build coro.wasm: link .build/coro.o .build/scheduler.o .build/walloc.o
     flags = $ld

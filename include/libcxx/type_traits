@@ -1,8 +1,8 @@
 #ifndef __LIBCPP_TYPE_TRAITS
 #define __LIBCPP_TYPE_TRAITS
 
-#include <__type_traits/integral_constant.hpp>
-#include <__type_traits/is_base_of.hpp>
-#include <__type_traits/is_base_of.hpp>
+#include <__type_traits/integral_constant.h>
+#include <__type_traits/is_base_of.h>
+#include <__type_traits/is_base_of.h>
 
 #endif

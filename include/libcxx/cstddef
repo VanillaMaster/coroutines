@@ -2,13 +2,8 @@
 #define __LIBCPP_CSTDDEF
 
 #include <stddef.h>
-
-namespace std {
-
-    using nullptr_t = ::nullptr_t;
-    using size_t = ::size_t;
-    using max_align_t = ::max_align_t;
-    
-}
+#include <__cstddef/nullptr_t.h>
+#include <__cstddef/size_t.h>
+#include <__cstddef/max_align_t.h>
 
 #endif

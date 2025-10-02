@@ -185,7 +185,7 @@ bool Coroutine<void>::await_ready() {
     return p.ready;
 }
 
-Coroutine<int> foo() {
+Coroutine<int> main() {
     __log("step 1");
     // auto bar = co_await foo();
     co_await std::suspend_always {};
@@ -199,7 +199,7 @@ Coroutine<int> foo() {
 __attribute__((export_name("entry")))
 void entry() {
     
-    auto p = foo();
+    auto p = main();
 
     while (!p.done()) {
         __log("tick");

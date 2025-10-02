@@ -1,7 +1,7 @@
-#ifndef __LIBCPP_COROUTINE_COROUTINE_HANDLE_HPP
-#define __LIBCPP_COROUTINE_COROUTINE_HANDLE_HPP
+#ifndef __LIBCPP_COROUTINE_COROUTINE_HANDLE_H
+#define __LIBCPP_COROUTINE_COROUTINE_HANDLE_H
 
-#include <cstddef>
+#include <__cstddef/nullptr_t.h>
 
 namespace std {
 

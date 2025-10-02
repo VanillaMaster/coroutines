@@ -1,7 +1,7 @@
-#ifndef __LIBCPP_COROUTINE_TRIVIAL_AWAITABLES_HPP
-#define __LIBCPP_COROUTINE_TRIVIAL_AWAITABLES_HPP
+#ifndef __LIBCPP_COROUTINE_TRIVIAL_AWAITABLES_H
+#define __LIBCPP_COROUTINE_TRIVIAL_AWAITABLES_H
 
-#include <__coroutine/coroutine_handle.hpp>
+#include <__coroutine/coroutine_handle.h>
 
 namespace std {
 

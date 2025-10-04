@@ -1,0 +1,13 @@
+[
+    "--target=wasm32",
+    "-std=c++20",
+    "-fnew-alignment=8",
+    "-nostdlib",
+    "-nostdlib++",
+    "-nostdinc",
+    "-nostdinc++",
+    "-ffreestanding",
+    "-isystem./include/libcxx",
+    "-isystem./include/libc",
+    "-I./src"
+]

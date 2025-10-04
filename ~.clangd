@@ -1,0 +1,16 @@
+If:
+  PathExclude: deps/.*
+CompileFlags:
+  Add:
+    - "--target=wasm32"
+    - "-std=c++20"
+    - "-fnew-alignment=8"
+    - "-nostdinc"
+    - "-nostdinc++"
+    - "-nostdlib"
+    - "-nostdlib++"
+    - "-ffreestanding"
+    - "-isystemC:/Users/VM/Desktop/coroutines/include/libcxx"
+    - "-isystemC:/Users/VM/Desktop/coroutines/include/libc"
+    - "-IC:/Users/VM/Desktop/coroutines/src"
+    - "-fprebuilt-module-path=C:/Users/VM/Desktop/coroutines"

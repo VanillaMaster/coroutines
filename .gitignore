@@ -1,3 +1,4 @@
 .ninja_log
 .clangd
+.cache
 *.wasm

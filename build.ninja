@@ -37,7 +37,6 @@ ld = $ld -ffreestanding
 ld = $ld -Wl,--lto-O3
 # ld = $ld -Wl,--strip-debug
 # ld = $ld -Wl,--no-entry
-# ld = $ld -Wl,--entry=_start
 ld = $ld -Wl,--initial-heap=65536
 ld = $ld -Wl,--export=__heap_base
 ld = $ld -Wl,--export=malloc
@@ -45,26 +44,40 @@ ld = $ld -Wl,--export=free
 
 
 rule compile
-    command = clang -c --target=wasm32 $flags $in -o $out -MD -MF $out.d
+    command = clang --target=wasm32 $flags $in -o $out -MD -MF $out.d
     depfile = $out.d
 
 rule link
     command = clang --target=wasm32 $flags $in -o $out
 
-build .build/index.o: compile src/index.cpp
-    flags = $cxx
+# build .build/index.o: compile src/index.cpp
+#     flags = $cxx
 
-build .build/walloc.o: compile deps/walloc/walloc.c
-    flags = $c
+# build .build/walloc.o: compile deps/walloc/walloc.c
+#     flags = $c
 
-build .build/coro.o: compile src/coro.cpp
-    flags = $cxx
+# build .build/coro.o: compile src/coro.cpp
+#     flags = $cxx
 
-build .build/scheduler.o: compile src/scheduler.cpp
-    flags = $cxx
+# build .build/scheduler.o: compile src/scheduler.cpp
+#     flags = $cxx
 
 # build mod.wasm: link .build/index.o .build/walloc.o
 #     flags = $ld
 
-build coro.wasm: link .build/coro.o .build/scheduler.o .build/walloc.o
-    flags = $ld
+# build coro.wasm: link .build/coro.o .build/scheduler.o .build/walloc.o
+#     flags = $ld
+
+# build .build/main.o: compile src/runtime/awaitables.cpp src/runtime/control_block.cpp src/runtime/coroutine.cpp src/runtime/entry.cpp src/runtime/promise.cpp src/runtime/queueable.cpp src/runtime/scheduler.cpp src/runtime/task.cpp src/main.cpp
+#     flags = $cxx
+
+# build mod.wasm: link .build/main.o .build/walloc.o
+#     flags = $ld
+
+rule __compile
+    command = clang --target=wasm32 --precompile -std=c++20 -fnew-alignment=8 -nostdlib -nostdlib++ -nostdinc -nostdinc++ -ffreestanding -isystem./include/libcxx -isystem./include/libc -I./src --output=$out -xc++ $in
+    depfile = global.d
+
+build .build/runtime/def.pcm: __compile src/runtime/def.cppm
+
+build .build/runtime/task.pcm: __compile src/runtime/task.cppm

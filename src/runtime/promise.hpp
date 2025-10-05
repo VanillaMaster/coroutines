@@ -1,12 +1,9 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 
-extern "C" {
-    
-    template <typename R, typename Y>
-    runtime::suspend_always runtime::abstract::promise<R, Y>::initial_suspend() noexcept {
-        return {};
-    }
-    
+template <typename R, typename Y>
+runtime::suspend_always runtime::abstract::promise<R, Y>::initial_suspend() noexcept {
+    return {};
 }
 
 template <typename R, typename Y>

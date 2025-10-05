@@ -1,4 +1,5 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 
 bool runtime::suspend_never::await_ready() const noexcept {
     return true;

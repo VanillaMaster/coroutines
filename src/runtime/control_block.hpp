@@ -1,4 +1,5 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 
 void runtime::abstract::control_block::add_ref() {
     this->refs++;

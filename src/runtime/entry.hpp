@@ -1,7 +1,7 @@
-
+#pragma once
 #include <cstddef>
 #include <cstdlib>
-#include "runtime.hpp"
+#include "def.hpp"
 
 void* operator new(std::size_t size) {
     // __log("new");

@@ -1,4 +1,6 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
+#include "assert.h"
 
 template <typename R, typename Y>
 bool runtime::abstract::coroutine<R, Y>::done() {

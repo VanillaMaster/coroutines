@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-const source = /**@type { BufferSource } */(await readFile("./coro.wasm"));
+const source = /**@type { BufferSource } */(await readFile("./mod.wasm"));
 
 /**
  * @param { number } ptr 

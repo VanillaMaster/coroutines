@@ -1,4 +1,5 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 
 runtime::queueable::queueable(queueable* next) : next(next) {};
 

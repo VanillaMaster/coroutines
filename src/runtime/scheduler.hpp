@@ -1,4 +1,5 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 #include <cstddef>
 #include <utility>
 
@@ -15,7 +16,7 @@ std::size_t runtime::scheduler::tick(std::size_t max) {
     if (ready_queue->empty()) std::swap(ready_queue, pending_queue);
     std::size_t done = 0;
     runtime::queueable_task* task = nullptr;
-    while (done < max && (task = static_cast<runtime::queueable_task*>(ready_queue->pop()))) {
+    while (done < max && ((task = static_cast<runtime::queueable_task*>(ready_queue->pop())) != nullptr)) {
         if (!task->done()) task->resume();
         delete task;
         done++;

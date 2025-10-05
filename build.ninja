@@ -44,7 +44,7 @@ ld = $ld -Wl,--export=free
 
 
 rule compile
-    command = clang --target=wasm32 $flags $in -o $out -MD -MF $out.d
+    command = clang --target=wasm32 --compile $flags $in -o $out -MD -MF $out.d
     depfile = $out.d
 
 rule link
@@ -53,8 +53,8 @@ rule link
 # build .build/index.o: compile src/index.cpp
 #     flags = $cxx
 
-# build .build/walloc.o: compile deps/walloc/walloc.c
-#     flags = $c
+build .build/walloc.o: compile deps/walloc/walloc.c
+    flags = $c
 
 # build .build/coro.o: compile src/coro.cpp
 #     flags = $cxx
@@ -74,10 +74,8 @@ rule link
 # build mod.wasm: link .build/main.o .build/walloc.o
 #     flags = $ld
 
-rule __compile
-    command = clang --target=wasm32 --precompile -std=c++20 -fnew-alignment=8 -nostdlib -nostdlib++ -nostdinc -nostdinc++ -ffreestanding -isystem./include/libcxx -isystem./include/libc -I./src --output=$out -xc++ $in
-    depfile = global.d
+build .build/main.o: compile src/main.cpp
+    flags = $cxx
 
-build .build/runtime/def.pcm: __compile src/runtime/def.cppm
-
-build .build/runtime/task.pcm: __compile src/runtime/task.cppm
+build mod.wasm: link .build/main.o .build/walloc.o
+    flags = $ld

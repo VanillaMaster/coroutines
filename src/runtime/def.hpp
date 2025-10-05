@@ -1,11 +1,8 @@
-module;
-
+#pragma once
 #include <cstddef>
 #include <coroutine>
 
-export module runtime:def;
-
-export namespace runtime {
+namespace runtime {
 
     struct task;
     struct queueable_task;

@@ -1,4 +1,5 @@
-#include "runtime.hpp"
+#pragma once
+#include "def.hpp"
 #include <assert.h>
 
 runtime::task::task(const runtime::task& handle) : std::coroutine_handle<>(handle) {

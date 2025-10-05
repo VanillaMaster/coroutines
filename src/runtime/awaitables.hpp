@@ -1,4 +1,5 @@
 #pragma once
+#include <assert.h>
 #include "def.hpp"
 
 bool runtime::suspend_never::await_ready() const noexcept {
@@ -6,7 +7,7 @@ bool runtime::suspend_never::await_ready() const noexcept {
 }
 
 void runtime::suspend_never::await_suspend(runtime::task task) const noexcept {
-
+    assert(false);
 }
 
 void runtime::suspend_never::await_resume() const noexcept {

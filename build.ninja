@@ -50,29 +50,8 @@ rule compile
 rule link
     command = clang --target=wasm32 $flags $in -o $out
 
-# build .build/index.o: compile src/index.cpp
-#     flags = $cxx
-
 build .build/walloc.o: compile deps/walloc/walloc.c
     flags = $c
-
-# build .build/coro.o: compile src/coro.cpp
-#     flags = $cxx
-
-# build .build/scheduler.o: compile src/scheduler.cpp
-#     flags = $cxx
-
-# build mod.wasm: link .build/index.o .build/walloc.o
-#     flags = $ld
-
-# build coro.wasm: link .build/coro.o .build/scheduler.o .build/walloc.o
-#     flags = $ld
-
-# build .build/main.o: compile src/runtime/awaitables.cpp src/runtime/control_block.cpp src/runtime/coroutine.cpp src/runtime/entry.cpp src/runtime/promise.cpp src/runtime/queueable.cpp src/runtime/scheduler.cpp src/runtime/task.cpp src/main.cpp
-#     flags = $cxx
-
-# build mod.wasm: link .build/main.o .build/walloc.o
-#     flags = $ld
 
 build .build/main.o: compile src/main.cpp
     flags = $cxx

@@ -1,6 +1,4 @@
-// #include "runtime.hpp"
-#include "_runtime.hpp"
-
+#include "runtime.hpp"
 #include "host.hpp"
 
 runtime::coroutine<const char*> bar() {
